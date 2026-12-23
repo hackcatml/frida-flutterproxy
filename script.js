@@ -623,10 +623,10 @@ function parseMachO(base) {
                         TEXT_segment_cstring_section_offset = section_start_offset;
                     } else if (segname === '__TEXT' && i == (TEXT_segment_cstring_section_index + 1)) {
                         TEXT_segment_cstring_section_size = section_start_offset - TEXT_segment_cstring_section_offset;
-                    } else if (segname === '__DATA' && secname === '__const') {
+                    } else if ((segname === '__DATA' || segname === '__DATA_CONST') && secname === '__const') {
                         DATA_segment_const_section_index = i;
                         DATA_segment_const_section_offset = section_start_offset;
-                    } else if (segname === '__DATA' && i == (DATA_segment_const_section_index + 1)) {
+                    } else if ((segname === '__DATA' || segname === '__DATA_CONST') && i == (DATA_segment_const_section_index + 1)) {
                         DATA_segment_const_section_size = section_start_offset - DATA_segment_const_section_offset;
                     }
                 }
